@@ -1,87 +1,199 @@
+import profileImage from "../assets/images.png";
+import { useState } from "react";
 import {
-    UserRound,
-    Code2,
-    Camera,
-    TrendingUp
-  } from "lucide-react";
-  
-  const interests = [
-    {
-      icon: Code2,
-      title: "Development",
-      description: "Exploring web technologies and building digital experiences."
-    },
-    {
-      icon: Camera,
-      title: "Content Creation",
-      description: "Documenting life, experiences, and personal development."
-    },
-    {
-      icon: TrendingUp,
-      title: "Personal Growth",
-      description: "Learning new things and continuously improving myself."
-    }
-  ];
-  
-  function About() {
-    return (
-      <section className="content-section about-section" id="about">
-        <div className="section-heading">
-          <div>
-            <p className="section-subtitle">GET TO KNOW ME</p>
-            <h2>About Me</h2>
-          </div>
-  
-          <UserRound size={23} />
-        </div>
-  
-        <div className="about-content">
-          <div className="about-text">
-            <h3>
-              Learning, Creating,
-              <span> and Growing.</span>
-            </h3>
-  
-            <p>
-              Hello! I'm KHALILA, a creative individual with an
-              interest in technology, digital creativity,
-              and personal development.
-            </p>
-  
-            <p>
-              I started my journey in software development
-              and have been exploring different technologies
-              through personal projects and real experiences.
-            </p>
-  
-            <p>
-              Beyond technology, I enjoy documenting my
-              journey, exploring new opportunities, and
-              challenging myself to become better every day.
-            </p>
-          </div>
-  
-          <div className="about-interests">
-            {interests.map((item) => {
-              const Icon = item.icon;
-  
-              return (
-                <div className="interest-item" key={item.title}>
-                  <div className="interest-icon">
-                    <Icon size={20} />
-                  </div>
-  
-                  <div>
-                    <h4>{item.title}</h4>
-                    <p>{item.description}</p>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-    );
+  UserRound,
+  Network,
+  Server,
+  ShieldCheck,
+  Bookmark,
+  FileText,
+  BriefcaseBusiness,
+  GraduationCap
+} from "lucide-react";
+
+const interests = [
+  {
+    icon: Network,
+    title: "Computer Networking",
+    description:
+      "Exploring network infrastructure, IP configuration, routing, and switching."
+  },
+  {
+    icon: Server,
+    title: "Server Administration",
+    description:
+      "Learning Linux systems, server management, and network services."
+  },
+  {
+    icon: ShieldCheck,
+    title: "Network Security",
+    description:
+      "Understanding network security, troubleshooting, and system protection."
   }
-  
-  export default About;
+];
+
+const tabs = [
+  { id: "intro", label: "Intro", icon: Bookmark },
+  { id: "resume", label: "Resume", icon: FileText },
+  { id: "career", label: "Career", icon: BriefcaseBusiness },
+  { id: "education", label: "Education", icon: GraduationCap }
+];
+
+function About() {
+  const [activeTab, setActiveTab] = useState("intro");
+
+  return (
+    <section className="content-section about-section" id="about">
+
+      <div className="section-heading">
+        <div>
+          <p className="section-subtitle">GET TO KNOW ME</p>
+          <h2>About Me</h2>
+        </div>
+        <UserRound size={23} />
+      </div>
+
+      <div className="about-tabs">
+        {tabs.map((tab) => {
+          const Icon = tab.icon;
+
+          return (
+            <button
+              key={tab.id}
+              className={`about-tab ${
+                activeTab === tab.id ? "active" : ""
+              }`}
+              onClick={() => setActiveTab(tab.id)}
+            >
+              <Icon size={16} />
+              <span>{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div className="about-tab-content">
+
+        {activeTab === "intro" && (
+          <div className="tab-panel">
+            <div className="about-text">
+              <h3>
+                Exploring Technology,
+                <span> Connecting the World.</span>
+              </h3>
+
+              <p>
+                Hello! I'm KHALILA, someone who is passionate about
+                technology, computer networking, and exploring
+                new digital possibilities.
+              </p>
+
+              <p>
+                I have a background in Computer Networking and
+                Telecommunications (TJKT), where I learned about
+                network infrastructure, router configuration,
+                server administration, and Linux systems.
+              </p>
+
+              <p>
+                I enjoy learning through hands-on experience,
+                solving technical problems, and continuously
+                developing my skills in the world of IT.
+              </p>
+            </div>
+
+            <div className="about-interests">
+              {interests.map((item) => {
+                const Icon = item.icon;
+
+                return (
+                  <div className="interest-item" key={item.title}>
+                    <div className="interest-icon">
+                      <Icon size={20} />
+                    </div>
+
+                    <div>
+                      <h4>{item.title}</h4>
+                      <p>{item.description}</p>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {activeTab === "resume" && (
+          <div className="tab-panel">
+            <h3>My Resume</h3>
+            <p>
+              My technical interests and skills focus on
+              computer networking and information technology.
+            </p>
+
+            <div className="resume-list">
+              <div className="resume-item">
+                <h4>Networking</h4>
+                <p>IP Configuration, Routing, Switching, and Network Infrastructure.</p>
+              </div>
+
+              <div className="resume-item">
+                <h4>Server Administration</h4>
+                <p>Linux Systems, Server Management, and Network Services.</p>
+              </div>
+
+              <div className="resume-item">
+                <h4>Network Security</h4>
+                <p>Network Troubleshooting and System Protection.</p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === "career" && (
+          <div className="tab-panel">
+            <h3>Career & Experience</h3>
+            <p>
+              My professional journey and practical experience
+              in technology and the workplace.
+            </p>
+
+            <div className="resume-list">
+              <div className="resume-item">
+                <h4>Professional Experience</h4>
+                <p>
+                  Add your internship, work experience,
+                  responsibilities, and achievements here.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeTab === "education" && (
+          <div className="tab-panel">
+            <h3>Education</h3>
+            <div className="education-card">
+  <img
+    src={profileImage}
+    alt="Puncak"
+    className="profile-avatar-puncak"
+  />
+
+  <div className="resume-item">
+    <h4>School / Institution</h4>
+    <p>
+      Add your school name, study program,
+      and education period here.
+    </p>
+  </div>
+</div>
+          </div>
+        )}
+
+      </div>
+    </section>
+  );
+}
+
+export default About;

@@ -1,5 +1,5 @@
 
-import { GraduationCap, BriefcaseBusiness, Code2, UserRound } from "lucide-react";
+import { GraduationCap, BriefcaseBusiness, Network, UserRound } from "lucide-react";
 
 const journeys = [
   {
@@ -24,7 +24,7 @@ const journeys = [
     subtitle: "Learning by Building",
     description:
       "Continuously developing technical skills through network configuration, server administration, Linux environments, and hands-on IT projects.",
-    icon: Code2
+    icon: Network
   }
   // {
   //   year: "2026 – Present",

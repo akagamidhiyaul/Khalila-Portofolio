@@ -4,6 +4,7 @@ import {
     Camera,
     GitBranch,
     MessageCircle,
+    Music2,
     ArrowUpRight
   } from "lucide-react";
   
@@ -12,7 +13,7 @@ import {
       title: "Email",
       description: "Send me an email",
       icon: Mail,
-      link: "mailto:dhiyaulsjr@gmail.com"
+      link: "mailto:khaniyahzarok@gmail.com?subject=Hello%20KHALILA&body=Hi%20Khalila,"
     },
     {
       title: "Instagram",
@@ -21,10 +22,10 @@ import {
       link: "https://instagram.com/klilahxnyh"
     },
     {
-      title: "GitHub",
-      description: "Explore my projects",
-      icon: GitBranch,
-      link: "https://github.com/klilahxnyh"
+      title: "Tiktok",
+      description: "Follow my journey",
+      icon: Music2,
+      link: "https://tiktok.com/klilahxnyh"
     },
     {
       title: "WhatsApp",
@@ -85,7 +86,7 @@ import {
         </div>
   
         <div className="contact-footer">
-          <p>© 2026 Dhiyaul Auilia Putra Amana. Built with passion.</p>
+          <p>© 2026 Dhiyaul Auilia Putra Amana. Made With Love.</p>
         </div>
       </section>
     );
