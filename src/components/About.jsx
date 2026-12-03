@@ -7,7 +7,7 @@ import {
   ShieldCheck,
   Bookmark,
   FileText,
-  BriefcaseBusiness,
+  // BriefcaseBusiness,
   GraduationCap
 } from "lucide-react";
 
@@ -35,7 +35,7 @@ const interests = [
 const tabs = [
   { id: "intro", label: "Intro", icon: Bookmark },
   { id: "resume", label: "Resume", icon: FileText },
-  { id: "career", label: "Career", icon: BriefcaseBusiness },
+  // { id: "career", label: "Career", icon: BriefcaseBusiness },
   { id: "education", label: "Education", icon: GraduationCap }
 ];
 
@@ -123,34 +123,63 @@ function About() {
           </div>
         )}
 
-        {activeTab === "resume" && (
-          <div className="tab-panel">
-            <h3>My Resume</h3>
-            <p>
-              My technical interests and skills focus on
-              computer networking and information technology.
-            </p>
+{activeTab === "resume" && (
+  <div className="tab-panel">
+    <div className="resume-header">
+      <div>
+        <h3>My Resume</h3>
+        <p>
+          Get to know my technical skills,
+          experience, and educational background.
+        </p>
+      </div>
 
-            <div className="resume-list">
-              <div className="resume-item">
-                <h4>Networking</h4>
-                <p>IP Configuration, Routing, Switching, and Network Infrastructure.</p>
-              </div>
+      <a
+        href="/cv-khalila.pdf"
+        download="CV-Khalila.pdf"
+        className="download-cv-btn"
+      >
+        <FileText size={17} />
+        Download CV
+      </a>
+    </div>
+{/* 
+    <div className="resume-list">
+      <div className="resume-item">
+        <h4>Networking</h4>
+        <p>
+          IP Configuration, Routing, Switching,
+          and Network Infrastructure.
+        </p>
+      </div>
 
-              <div className="resume-item">
-                <h4>Server Administration</h4>
-                <p>Linux Systems, Server Management, and Network Services.</p>
-              </div>
+      <div className="resume-item">
+        <h4>Server Administration</h4>
+        <p>
+          Linux Systems, Server Management,
+          and Network Services.
+        </p>
+      </div>
 
-              <div className="resume-item">
-                <h4>Network Security</h4>
-                <p>Network Troubleshooting and System Protection.</p>
-              </div>
-            </div>
-          </div>
-        )}
+      <div className="resume-item">
+        <h4>Network Security</h4>
+        <p>
+          Network Troubleshooting and System Protection.
+        </p>
+      </div>
+    </div> */}
 
-        {activeTab === "career" && (
+<div className="cv-preview">
+  <img
+    src="/cv-khalila.png"
+    alt="CV Khalila"
+    className="cv-image"
+  />
+</div>
+  </div>
+)}
+
+        {/* {activeTab === "career" && (
           <div className="tab-panel">
             <h3>Career & Experience</h3>
             <p>
@@ -168,7 +197,7 @@ function About() {
               </div>
             </div>
           </div>
-        )}
+        )} */}
 
         {activeTab === "education" && (
           <div className="tab-panel">
@@ -181,10 +210,10 @@ function About() {
   />
 
   <div className="resume-item">
-    <h4>School / Institution</h4>
+    <h4>SMKN 1 PUNCAK CISARUA</h4>
     <p>
-      Add your school name, study program,
-      and education period here.
+    Studied Computer Networking and Telecommunications (TJKT),
+    learning network infrastructure, router and switch configuration, server administration, Linux, and network security fundamentals. Add more details about your coursework, projects,
     </p>
   </div>
 </div>

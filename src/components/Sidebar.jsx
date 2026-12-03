@@ -19,7 +19,7 @@ const menuItems = [
   { name: "About", icon: UserRound, link: "#about" },
   { name: "Journey", icon: LayoutDashboard, link: "#journey" },
   { name: "Contact", icon: Mail, link: "#contact" },
-  { name: "Journal", icon: BookOpen, link: "#journal" }
+  // { name: "Journal", icon: BookOpen, link: "#journal" }
 ];
 
 function Sidebar() {
